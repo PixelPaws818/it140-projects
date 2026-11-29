@@ -9,21 +9,31 @@
 
 START get_item
 
-    # TODO 1: Identify the information the get-item process needs.
+    SET current_room to "Main Dining Room"
+    SET room_item to the item available in current_room
+    SET inventory to empty list
+    SET command to ""
     # Consider the current room, item in that room, and player's inventory.
 
-    # TODO 2: Prompt for and receive the player's get-item command.
+    OUTPUT "Enter get command and item name (e.g., Get Truffle Oil):"
+    INPUT command
 
-    # TODO 3: Validate whether the requested item is available in the current
+    IF item in command is in inventory THEN
+        OUTPUT "You already have that item in your inventory."
+    ELSE IF item in command is available in current_room THEN
     # room. Show the decision clearly.
 
-    # TODO 4: Describe what happens when the item request is valid.
+    ADD item to inventory
+    REMOVE item from current_room
+    OUTPUT "You pick up the " + item + "."
     # Include the inventory update and player output.
 
-    # TODO 5: Describe what happens when the item request is invalid.
+    ELSE
+        OUTPUT "There is no such item in this room."
+    ENDIF
     # Include the output the player should receive.
 
-    # TODO 6: Show how the process returns to or continues the larger gameplay
+    RETURN to the main gameplay loop and continue accepting commands until the game ends
     # loop after the command is handled.
 
 END get_item
