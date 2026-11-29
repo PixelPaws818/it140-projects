@@ -7,19 +7,39 @@
 # Write pseudocode, not Python code. Use clear indentation and course-appropriate
 # keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
 
-# TODO 1: Identify the information the movement process needs.
+SET rooms to the map of bistro rooms and their valid exits
+SET current_room to "Main Dining Room"
+SET command to ""
 # Consider the player's current room and movement command.
 
-# TODO 2: Prompt for and receive the player's movement command.
+OUTPUT "Enter a direction to move (North, South, East, West) or Exit:"
+INPUT command
 
-# TODO 3: Validate whether the requested movement is possible from the
+IF command is a valid exit in rooms[current_room] THEN
 # current room. Show the decision clearly.
 
-# TODO 4: Describe what happens when the movement command is valid.
+SET current_room to rooms[current_room][command]
+OUTPUT "You move into the " + current_room
 # Include the room update and player output.
 
-# TODO 5: Describe what happens when the movement command is invalid.
+ELSE
+    OUTPUT "You can't go that way!"
+    OUTPUT "Available exits from " + current_room + ": " + exits in rooms[current_room]
+ENDIF
 # Include the output the player should receive.
 
-# TODO 6: Show how movement fits into repeated gameplay.
+WHILE current_room is NOT "Chef's Office" AND command is NOT "Exit"
+    OUTPUT "You are currently in the " + current_room
+    OUTPUT "Enter a direction to move (North, South, East, West) or Exit:"
+    INPUT command
+    IF command is "Exit" THEN
+        OUTPUT "Thanks for playing!"
+    ELSE IF command is a valid exit in rooms[current_room] THEN
+        SET current_room to rooms[current_room][command]
+        OUTPUT "You move into the " + current_room
+    ELSE
+        OUTPUT "You can't go that way!"
+        OUTPUT "Available exits from " + current_room + ": " + exits in rooms[current_room]
+    ENDIF
+ENDWHILE
 # The final game continues accepting commands until a required ending occurs.
